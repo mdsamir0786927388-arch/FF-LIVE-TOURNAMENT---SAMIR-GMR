@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏆 FF LIVE TOURNAMENT - SAMIR GMR 🏆</title>
+  <style>
+    :root {
+      --bg-dark: #05080f;
+      --card-bg: rgba(9, 15, 29, 0.9);
+      --neon-blue: #00d9ff;
+      --neon-cyan: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(0, 217, 255, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      position: relative;
+      overflow-x: hidden;
+      padding: 24px 14px 48px;
+    }
+
+    /* Esports Grid + Glowing Blue Lights Background */
+    .esports-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(0, 217, 255, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(2, 132, 199, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(0, 140, 255, 0.2), transparent 48%),
+        linear-gradient(180deg, #04070e 0%, #070d1a 55%, #04060c 100%);
+    }
+
+    .esports-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(0, 217, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 217, 255, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(10, 18, 36, 0.92), rgba(5, 10, 22, 0.95));
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow:
+        0 0 25px rgba(0, 217, 255, 0.2),
+        inset 0 0 20px rgba(0, 217, 255, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      background: rgba(0, 217, 255, 0.1);
+      border: 1px solid rgba(0, 217, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.35;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(0, 217, 255, 0.55);
+    }
+
+    .tagline {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #0077b6, #00b4d8, #00d9ff);
+      color: #030712;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 0 18px rgba(0, 217, 255, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .yt-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(0, 217, 255, 0.75);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(0, 217, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--neon-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pills-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fee-pill {
+      background: rgba(0, 217, 255, 0.14);
+      border: 1px solid var(--neon-blue);
+      color: #e0f7ff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(0, 217, 255, 0.25);
+    }
+
+    .prize-pill {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid #22c55e;
+      color: #dcfce7;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+    }
+
+    .prize-banner {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: #dcfce7;
+      font-weight: 600;
+    }
+
+    .rules-list {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .payment-box {
+      background: rgba(3, 8, 18, 0.85);
+      border: 1px solid rgba(0, 217, 255, 0.28);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .upi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 217, 255, 0.07);
+      border: 1px dashed rgba(0, 217, 255, 0.45);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .upi-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      word-break: break-all;
+    }
+
+    .upi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      background: rgba(0, 217, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid var(--neon-blue);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(0, 217, 255, 0.32);
+    }
+
+    .qr-area {
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    .qr-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .qr-preview {
+      width: 210px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(0, 217, 255, 0.5);
+      box-shadow: 0 0 18px rgba(0, 217, 255, 0.25);
+      background: #070d1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .qr-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .upload-label {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(0, 217, 255, 0.14);
+      border: 1px solid rgba(0, 217, 255, 0.45);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--neon-blue);
+      cursor: pointer;
+    }
+
+    .ss-preview-box {
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    .ss-preview-box img {
+      max-width: 200px;
+      max-height: 220px;
+      border-radius: 10px;
+      border: 1px solid var(--neon-blue);
+      margin-top: 6px;
+    }
+
+    .ss-status {
+      font-size: 12px;
+      color: #4ade80;
+      margin-top: 4px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 217, 255, 0.28);
+      background: rgba(4, 9, 20, 0.9);
+      color: #ffffff;
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.35);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #0284c7, #00b4d8, #00d9ff);
+      color: #030712;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 217, 255, 0.45);
+    }
+
+    .submit-btn:hover {
+      box-shadow: 0 0 28px rgba(0, 217, 255, 0.75);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(0, 217, 255, 0.1);
+      border: 1px solid var(--neon-blue);
+      box-shadow: 0 0 20px rgba(0, 217, 255, 0.22);
+      text-align: center;
+    }
+
+    .result-box h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 17px;
+    }
+
+    .result-box p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-join-btn {
+      display: block;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .wa-proof-btn {
+      display: block;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 10px;
+      background: rgba(0, 217, 255, 0.16);
+      border: 1px solid var(--neon-blue);
+      color: #e0f7ff;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .share-ss-btn {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid #22c55e;
+      color: #dcfce7;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="esports-bg"></div>
+  <div class="esports-grid"></div>
+
+  <div class="container">
+    <!-- Header / Esports Banner -->
+    <div class="hero">
+      <div class="badge">Esports Custom Arena • Mobile Only</div>
+      <h1>🏆 FF LIVE TOURNAMENT - SAMIR GMR 🏆</h1>
+      <p class="tagline">Roz raat 9:00 PM Live Stream • 12 Teams Battle • Fair & Competitive Play</p>
+      <a class="yt-btn" href="https://youtube.com/@samir_gmr_999?si=mWE95AaFsJvbLa_F" target="_blank" rel="noopener noreferrer">
+        ▶ Watch Live on YouTube (@samir_gmr_999)
+      </a>
+    </div>
+
+    <!-- Rules, Entry Fee, Win Prize & PhonePe / UPI Payment -->
+    <div class="card">
+      <div class="card-title">
+        <span>⚡ Entry Fee, Prize & Rules</span>
+        <div class="pills-wrap">
+          <span class="fee-pill" id="entryFeeBadge">Entry Fee: ₹50 / Team</span>
+          <span class="prize-pill" id="winPrizeBadge">🏆 Booyah Prize: ₹300</span>
+        </div>
+      </div>
+
+      <div class="prize-banner">
+        🏆 <strong>Win Prize:</strong> Jo bhi team <strong>Booyah</strong> karegi, use <strong>₹300</strong> win prize milega!
+      </div>
+
+      <ul class="rules-list">
+        <li><strong>Time:</strong> Roz raat <strong>9:00 PM</strong> (ID-Pass 5–10 min pehle).</li>
+        <li><strong>No Emulator</strong> (Sirf Mobile players allowed).</li>
+        <li><strong>No Grenade</strong> / No Landmine / No Roof / No Teaming.</li>
+        <li>Hack, panel ya glitch use karne par direct ban.</li>
+      </ul>
+
+      <div class="payment-box">
+        <div class="upi-row">
+          <div>
+            <div style="font-size:11.5px; color:#94a3b8;">PhonePe / UPI ID</div>
+            <div class="upi-text" id="upiDisplay">7355593105@axl</div>
+            <div class="upi-sub" id="bankDisplay">India Post... - 5129</div>
+          </div>
+          <button type="button" class="copy-btn" id="copyUpiBtn">Copy UPI</button>
+        </div>
+
+        <div class="qr-area">
+          <span class="qr-label">📱 PhonePe Scanner / QR Code</span>
+          <div class="qr-preview">
+            <img id="qrImg" alt="PhonePe Scanner QR" />
+          </div>
+          <label class="upload-label" for="ssUpload">Upload SS Payment Ka</label>
+          <input type="file" id="ssUpload" accept="image/*" style="display:none;" />
+
+          <div class="ss-preview-box" id="ssPreviewBox">
+            <div class="ss-status" id="ssStatusText">✅ Payment Screenshot Select Ho Gaya!</div>
+            <img id="ssPreviewImg" alt="Payment Screenshot Preview" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="card">
+      <h2 class="card-title">📝 Squad Registration Form</h2>
+      <form id="regForm">
+        <label for="teamName">Team Name *</label>
+        <input type="text" id="teamName" required placeholder="Apni team ka naam likho" />
+
+        <label for="captainName">Captain In-Game Name *</label>
+        <input type="text" id="captainName" required placeholder="Captain ka game name" />
+
+        <label for="captainUid">Captain Free Fire UID *</label>
+        <input type="text" id="captainUid" required placeholder="Example: 1234567890" />
+
+        <label for="squadUids">Baaki Squad Players UID (Optional)</label>
+        <input type="text" id="squadUids" placeholder="Player 2, Player 3, Player 4 UID" />
+
+        <label for="waNumber">Player WhatsApp Number *</label>
+        <input type="text" id="waNumber" required placeholder="10-digit WhatsApp number" />
+
+        <label for="txnId">Payment UTR / Transaction ID (Ya "Paid via PhonePe") *</label>
+        <input type="text" id="txnId" required placeholder="UTR number ya payment detail likho" />
+
+        <button type="submit" class="submit-btn">Submit Form & Get WhatsApp Group Link</button>
+      </form>
+
+      <div class="result-box" id="resultBox">
+        <h3>✅ Registration Details Ready!</h3>
+        <p>
+          Pehle niche diye gaye <strong>WhatsApp Group</strong> ko join karo, aur phir <strong>Form Details</strong> WhatsApp par bhej kar apna <strong>Payment Screenshot</strong> bhi saath mein attach/send kar do taaki slot confirm ho sake.
+        </p>
+        <div class="btn-group">
+          <a id="waGroupLink" class="wa-join-btn" href="https://chat.whatsapp.com/BmUgQHiP8n756xX6Y2AvPn?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+            💬 Join WhatsApp Tournament Group
+          </a>
+          <a id="waDetailsLink" class="wa-proof-btn" href="#" target="_blank" rel="noopener noreferrer">
+            📤 Send Registration & Payment Info to Host
+          </a>
+          <button type="button" class="share-ss-btn" id="shareSsBtn">
+            🖼️ Share Payment Screenshot (Phone Share)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      🏆 FF LIVE TOURNAMENT - SAMIR GMR 🏆 • Booyah Prize ₹300 • Fair Play Only
+    </div>
+  </div>
+
+  <script>
+    // ===== APNI DETAILS YAHAN SET KAREIN =====
+    const ENTRY_FEE_TEXT = "Entry Fee: ₹50 / Team";
+    const WIN_PRIZE_TEXT = "🏆 Booyah Prize: ₹300";
+    const UPI_ID = "7355593105@axl";
+    const BANK_INFO = "India Post... - 5129";
+    const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/BmUgQHiP8n756xX6Y2AvPn?s=cl&p=a&iam=2";
+    const HOST_WHATSAPP_NUMBER = "919120951675";
+
+    // Jo QR image aapne screenshot mein set kiya tha, uska data/URL yahan rakha gaya hai
+    const DEFAULT_QR_URL = "";
+
+    document.getElementById("entryFeeBadge").textContent = ENTRY_FEE_TEXT;
+    document.getElementById("winPrizeBadge").textContent = WIN_PRIZE_TEXT;
+    document.getElementById("upiDisplay").textContent = UPI_ID;
+    document.getElementById("bankDisplay").textContent = BANK_INFO;
+    document.getElementById("waGroupLink").href = WHATSAPP_GROUP_URL;
+
+    const qrImg = document.getElementById("qrImg");
+    const savedQr = localStorage.getItem("samir_gmr_qr_image");
+
+    if (DEFAULT_QR_URL) {
+      qrImg.src = DEFAULT_QR_URL;
+    } else if (savedQr) {
+      qrImg.src = savedQr;
+    }
+
+    let uploadedSsFile = null;
+    let uploadedSsName = "Not uploaded";
+
+    const ssUploadInput = document.getElementById("ssUpload");
+    const ssPreviewBox = document.getElementById("ssPreviewBox");
+    const ssPreviewImg = document.getElementById("ssPreviewImg");
+    const ssStatusText = document.getElementById("ssStatusText");
+
+    ssUploadInput.addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedSsFile = file;
+      uploadedSsName = file.name;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        ssPreviewImg.src = event.target.result;
+        ssPreviewBox.style.display = "block";
+        ssStatusText.textContent = "✅ Payment SS Ready: " + file.name;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("copyUpiBtn").addEventListener("click", function () {
+      navigator.clipboard.writeText(UPI_ID).then(() => {
+        const btn = document.getElementById("copyUpiBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy UPI"; }, 1800);
+      });
+    });
+
+    let latestMessageText = "";
+
+    document.getElementById("regForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const teamName = document.getElementById("teamName").value.trim();
+      const captainName = document.getElementById("captainName").value.trim();
+      const captainUid = document.getElementById("captainUid").value.trim();
+      const squadUids = document.getElementById("squadUids").value.trim() || "Not provided";
+      const waNumber = document.getElementById("waNumber").value.trim();
+      const txnId = document.getElementById("txnId").value.trim();
+
+      latestMessageText =
+        `🏆 *FF LIVE TOURNAMENT - SAMIR GMR* 🏆\n` +
+        `📌 *New Registration*\n` +
+        `• *Team Name:* ${teamName}\n` +
+        `• *Captain:* ${captainName} (UID: ${captainUid})\n` +
+        `• *Squad UIDs:* ${squadUids}\n` +
+        `• *WhatsApp:* ${waNumber}\n` +
+        `• *${ENTRY_FEE_TEXT}*\n` +
+        `• *${WIN_PRIZE_TEXT}*\n` +
+        `• *UPI:* ${UPI_ID}\n` +
+        `• *UTR / Payment Ref:* ${txnId}\n` +
+        `• *Payment SS:* ${uploadedSsName}\n\n` +
+        `(Payment screenshot yahan attach karke bhej raha/rahi hoon)`;
+
+      document.getElementById("waDetailsLink").href =
+        `https://wa.me/${HOST_WHATSAPP_NUMBER}?text=${encodeURIComponent(latestMessageText)}`;
+
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("resultBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("shareSsBtn").addEventListener("click", async function () {
+      if (!uploadedSsFile) {
+        alert("Pehle 'Upload SS Payment Ka' par tap karke payment screenshot select karo!");
+        return;
+      }
+
+      if (navigator.canShare && navigator.canShare({ files: [uploadedSsFile] })) {
+        try {
+          await navigator.share({
+            title: "Payment Screenshot - FF Tournament",
+            text: latestMessageText || "Payment Screenshot",
+            files: [uploadedSsFile]
+          });
+        } catch (err) {}
+      } else {
+        alert("Is browser mein direct image share support nahi hai. WhatsApp chat khol kar gallery se screenshot attach karke bhej do.");
+      }
+    });
+  </script>
+</body>
+</html>
